@@ -29,13 +29,13 @@ export default function Header({ username, isConnected }) {
           )}
         </div>
 
-        {/* User Identity */}
-        <div className="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full">
+        {/* User Identity - Now Clickable */}
+        <Link to="/profile" className="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-full hover:bg-primary/20 transition-colors cursor-pointer">
           <UserCircle2 className="w-5 h-5 text-primary" />
           <span className="font-medium text-sm text-primary-foreground">
             {username || 'Connecting...'}
           </span>
-        </div>
+        </Link>
       </div>
     </header>
   );

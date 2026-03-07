@@ -2,17 +2,17 @@ import cron from 'node-cron';
 import { createRoom, getAllRooms } from './roomManager.js';
 
 const fallbackTopics = [
-  { topic: "Is AI going to replace software developers?", description: "Debate the future of programming in the age of advanced language models." },
-  { topic: "Best games released this year", description: "Discuss and rank the top video game releases of the current calendar year." },
-  { topic: "What technology will change the world next?", description: "Speculate on emerging tech trends like quantum computing or brain-computer interfaces." },
-  { topic: "What is the most overrated social media platform?", description: "Share your thoughts on which popular social network doesn't live up to the hype." },
-  { topic: "Is remote work actually better for productivity?", description: "Weigh the pros and cons of working from home versus traditional office settings." },
-  { topic: "What movie ending completely ruined the film for you?", description: "Vent about cinematic plot twists or conclusions that fell flat." }
+  { topic: "Is homework actually making us learn anything?", description: "Vent about school, stress, and if standardized testing actually matters." },
+  { topic: "Best and worst internet trends right now", description: "Talk about TikTok, reels, cursed memes, and what's currently going viral." },
+  { topic: "Dating in high school is a waste of time. Agree?", description: "Share relationship advice, terrible date stories, and crush dilemmas." },
+  { topic: "Which game actually deserves Game of the Year?", description: "Argue about the sweatiest competitive games or the best story modes." },
+  { topic: "What music artist is completely overrated?", description: "Hot takes on the music industry, concerts, and overplayed songs." },
+  { topic: "How to deal with strict parents?", description: "Share survival strategies, curfew arguments, and grounding stories." }
 ];
 
 export const generateTopics = async () => {
   try {
-    const prompt = encodeURIComponent("Generate exactly 3 engaging chat room debate topics, each with a short, captivating 1-sentence description. Format each line strictly as: 'Topic Name | Description'. Do NOT use list numbers, bullet points, or any other extra text.");
+    const prompt = encodeURIComponent("Generate exactly 3 highly engaging, casual chat room debate topics specifically designed for teenagers in high school. Focus on real-world topics like internet culture, gaming, school drama, music, strict parents, or relationships. Make them relatable and polarizing. Format each line strictly as: 'Topic | Short 1-sentence description'. Do NOT use list numbers, bullet points, or any AI jargon.");
     const response = await fetch(`https://text.pollinations.ai/${prompt}`);
     
     if (!response.ok) {

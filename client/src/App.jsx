@@ -5,6 +5,7 @@ import { useAuth } from './services/AuthContext';
 import Home from './pages/Home';
 import Room from './pages/Room';
 import Auth from './pages/Auth';
+import Profile from './pages/Profile';
 import Header from './components/Header'; // We'll add a header for global identity
 
 function App() {
@@ -54,6 +55,7 @@ function App() {
           <Route path="/auth" element={!session ? <Auth /> : <Navigate to="/" />} />
           <Route path="/" element={session ? <Home username={profile?.username || 'You'} /> : <Navigate to="/auth" />} />
           <Route path="/room/:id" element={session ? <Room /> : <Navigate to="/auth" />} />
+          <Route path="/profile" element={session ? <Profile /> : <Navigate to="/auth" />} />
         </Routes>
       </main>
     </div>
