@@ -5,7 +5,7 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "render-build": "cd client && npm install && npm run build && cd ../server && npm install && rm -rf public && cp -r ../client/dist ./public",
+    "render-build": "cd client && npm install && npm run build && cd ../server && npm install",
     "start": "cd server && npm start"
   }
 }
