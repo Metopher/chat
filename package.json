@@ -1,10 +1,11 @@
 {
-  "name": "temprooms",
+  "name": "chat-deploy",
   "version": "1.0.0",
-  "description": "Temporary AI Chat Rooms",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
-    "install": "cd client && npm install && cd ../server && npm install",
-    "build": "cd client && npm run build",
-    "start": "cd server && node server.js"
+    "render-build": "cd client && npm install && npm run build && cd ../server && npm install && rm -rf public && cp -r ../client/dist ./public",
+    "start": "cd server && npm start"
   }
 }
